@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест комерційної цінності твору — Юридична кухня Сосновського</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#101d38;
+    --navy:#1b2a4a;
+    --navy-soft:#2c3e63;
+    --gold:#c9a227;
+    --gold-light:#e4c868;
+    --cream:#faf7ef;
+    --cream-2:#f2ede0;
+    --ink:#232323;
+    --muted:#6b7280;
+    --line:#e2dccb;
+    --green:#4a7c59;
+    --red:#b5473c;
+    --amber:#c98a1f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  h1,h2,h3,.serif{font-family:'Lora',serif;}
+
+  .hero{
+    background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 55%,var(--navy-soft) 100%);
+    color:var(--cream);
+    padding:48px 24px 56px;
+    text-align:center;
+    position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .eyebrow{
+    letter-spacing:.18em;text-transform:uppercase;font-size:12px;
+    color:var(--gold-light);margin-bottom:14px;font-weight:600;
+  }
+  .hero h1{font-size:clamp(26px,3.8vw,38px);font-weight:700;margin:0 0 12px;line-height:1.25;}
+  .hero p{max-width:640px;margin:0 auto;color:#d8dbe6;font-size:15px;line-height:1.6;}
+  .scale-legend{
+    max-width:640px;margin:22px auto 0;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;
+    font-size:12px;color:#c7cbdb;
+  }
+  .scale-legend span b{color:var(--gold-light);}
+
+  .wrap{max-width:820px;margin:0 auto;padding:40px 24px 0;}
+
+  .criterion{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:24px clamp(18px,4vw,30px);
+    margin-bottom:20px;
+    box-shadow:0 14px 30px -24px rgba(16,29,56,.28);
+  }
+  .crit-head{
+    display:flex;align-items:flex-start;gap:14px;
+    margin-bottom:10px;
+  }
+  .crit-num{
+    flex-shrink:0;
+    width:34px;height:34px;border-radius:50%;
+    background:var(--navy-deep);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Lora',serif;font-weight:700;font-size:14px;
+  }
+  .crit-titles h3{margin:0 0 3px;font-size:17px;color:var(--navy-deep);}
+  .crit-titles .q{font-size:13.5px;color:var(--muted);}
+
+  .checklist{
+    list-style:none;margin:14px 0 18px;padding:0;
+    display:flex;flex-wrap:wrap;gap:8px 18px;
+  }
+  .checklist li{
+    font-size:13px;color:#4a4432;
+    padding-left:20px;position:relative;
+  }
+  .checklist li::before{content:"✔";position:absolute;left:0;color:var(--green);font-size:11px;top:2px;}
+
+  .slider-row{
+    display:flex;align-items:center;gap:16px;
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 16px;
+  }
+  input[type=range]{
+    -webkit-appearance:none;
+    flex:1;
+    height:6px;
+    border-radius:4px;
+    background:linear-gradient(90deg,var(--gold) 0%,var(--gold) 0%,var(--line) 0%,var(--line) 100%);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:20px;height:20px;border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--gold);
+    cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--gold);
+    cursor:pointer;
+  }
+  .score-display{
+    flex-shrink:0;
+    width:56px;height:40px;
+    background:var(--navy-deep);
+    color:var(--gold-light);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Lora',serif;font-weight:700;font-size:16px;
+  }
+  .score-display .of10{font-size:11px;color:#9aa4c0;margin-left:2px;font-family:'Poppins',sans-serif;font-weight:400;}
+
+  .band-hint{
+    margin-top:8px;font-size:11.5px;color:var(--muted);
+    min-height:16px;
+  }
+
+  /* summary */
+  .summary{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px clamp(18px,4vw,36px);
+    margin:12px 0 40px;
+    text-align:center;
+    box-shadow:0 20px 40px -30px rgba(16,29,56,.35);
+  }
+  .summary h2{margin:0 0 6px;font-size:20px;color:var(--navy-deep);}
+  .summary .big-score{
+    font-family:'Lora',serif;font-weight:700;
+    font-size:44px;color:var(--navy-deep);
+    margin:14px 0 2px;
+  }
+  .summary .big-score span{font-size:18px;color:var(--muted);font-family:'Poppins',sans-serif;font-weight:400;}
+  .progress-outer{
+    height:10px;background:var(--cream-2);border-radius:6px;
+    overflow:hidden;margin:18px 0 20px;
+    border:1px solid var(--line);
+  }
+  .progress-inner{
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    width:0%;
+    transition:width .3s ease;
+  }
+  .interpretation{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    background:var(--cream-2);
+    color:var(--navy-deep);
+    border:1.5px solid var(--gold);
+  }
+  .interpretation-desc{
+    margin-top:14px;font-size:13.5px;color:var(--muted);
+    max-width:520px;margin-left:auto;margin-right:auto;line-height:1.55;
+  }
+
+  .bands-ref{
+    max-width:820px;margin:0 auto 60px;padding:0 24px;
+  }
+  .bands-ref h4{
+    text-align:center;color:var(--navy-deep);font-size:14px;
+    text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;
+  }
+  .bands-list{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+  }
+  .band-item{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px;font-size:12.5px;color:#4a4432;
+    transition:.2s ease;
+  }
+  .band-item b{display:block;color:var(--navy-deep);font-size:13px;margin-bottom:2px;}
+  .band-item.current{
+    border-color:var(--gold);
+    background:var(--cream-2);
+    box-shadow:0 0 0 2px var(--gold-light) inset;
+  }
+
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;
+    background:var(--navy-deep);
+    color:#fff;
+    padding:12px 24px;
+    display:flex;align-items:center;justify-content:center;
+    gap:18px;
+    font-size:13.5px;
+    box-shadow:0 -8px 24px rgba(0,0,0,.15);
+    z-index:10;
+  }
+  .sticky-bar b{color:var(--gold-light);font-family:'Lora',serif;font-size:16px;}
+  .sticky-bar .sep{color:#4a5578;}
+
+  footer{
+    text-align:center;padding:10px 20px 30px;
+    color:var(--muted);font-size:12.5px;
+  }
+  footer .brand{color:var(--navy);font-weight:600;font-family:'Lora',serif;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Юридична кухня Сосновського</div>
+  <h1>Тест оцінки комерційної цінності твору</h1>
+  <p>Визначте, наскільки робота художника готова до продажу, колекціонування та довгострокового зростання вартості. Пересувайте повзунки — результат рахується автоматично.</p>
+  <div class="scale-legend">
+    <span><b>0–2</b> практично відсутній</span>
+    <span><b>3–5</b> потребує доопрацювання</span>
+    <span><b>6–8</b> хороший рівень</span>
+    <span><b>9–10</b> сильна перевага</span>
+  </div>
+</div>
+
+<div class="wrap" id="criteriaHost"></div>
+
+<div class="wrap">
+  <div class="summary">
+    <h2>Загальний результат</h2>
+    <div class="big-score"><span id="scoreVal">0</span><span> / 110</span></div>
+    <div class="progress-outer"><div class="progress-inner" id="progressInner"></div></div>
+    <div class="interpretation" id="interpretationBadge">Ще не оцінено</div>
+    <div class="interpretation-desc" id="interpretationDesc">Пересуньте повзунки вище, щоб побачити оцінку готовності твору до комерціалізації.</div>
+  </div>
+</div>
+
+<div class="bands-ref">
+  <h4>Шкала інтерпретації</h4>
+  <div class="bands-list" id="bandsList"></div>
+</div>
+
+<footer>
+  Створено <span class="brand">юридичною кухнею Сосновського</span> для художників.
+</footer>
+
+<div class="sticky-bar">
+  <span>Поточний бал: <b id="stickyScore">0</b> / 110</span>
+  <span class="sep">•</span>
+  <span id="stickyBand">Ще не оцінено</span>
+</div>
+
+<script>
+const criteria = [
+  {
+    id:1, title:"Унікальність стилю",
+    q:"Чи можна впізнати автора без підпису?",
+    points:["Автор має власний стиль","Роботи не схожі на інших художників","Є впізнавані кольори, техніка або персонажі"]
+  },
+  {
+    id:2, title:"Серійність",
+    q:"Чи є роботи частиною великої колекції?",
+    points:["Є єдина тема","Серія має назву","Покупці можуть збирати всю колекцію"]
+  },
+  {
+    id:3, title:"Обмеженість",
+    q:"Наскільки твори є рідкісними?",
+    points:["Обмежена кількість","Автор не повторює однакові роботи","Роботи пронумеровані"]
+  },
+  {
+    id:4, title:"Історія твору",
+    q:"Чи має картина власну легенду?",
+    points:["Є назва","Є історія створення","Є символіка"]
+  },
+  {
+    id:5, title:"Паспорт твору",
+    q:"Чи оформлений твір юридично?",
+    points:["Паспорт твору","Сертифікат автентичності","Підпис автора","Дата створення"]
+  },
+  {
+    id:6, title:"Публічність автора",
+    q:"Чи знають автора потенційні покупці?",
+    points:["Соціальні мережі","Власний сайт","Інтерв'ю","Виставки","Публікації"]
+  },
+  {
+    id:7, title:"Виставкова історія",
+    q:"Чи експонувалася робота?",
+    points:["Галереї","Музеї","Ярмарки","Конкурси"]
+  },
+  {
+    id:8, title:"Провенанс",
+    q:"Чи можна простежити історію картини?",
+    points:["Перший власник","Наступні власники","Виставки","Публікації"]
+  },
+  {
+    id:9, title:"Цифрова присутність",
+    q:"Чи має твір цифрову ідентифікацію?",
+    points:["QR-код","Онлайн-сторінка твору","Цифровий паспорт","NFT (за потреби)"]
+  },
+  {
+    id:10, title:"Спільнота колекціонерів",
+    q:"Чи створює автор довгострокові відносини з покупцями?",
+    points:["Закритий клуб","Попередній доступ до нових серій","Новини для колекціонерів","Персональні запрошення"]
+  },
+  {
+    id:11, title:"Право слідування та юридичний супровід",
+    q:"Чи готовий автор отримувати винагороду при майбутніх перепродажах твору?",
+    points:["QR-код або унікальний ID допомагає знайти автора","Дані автора постійно актуальні","Передбачено паспорт твору та документи для підтвердження авторства","Фіксується історія переходу права власності","Створено умови для реалізації права слідування через професійних продавців (галереї, аукціони тощо)"]
+  }
+];
+
+const bands = [
+  {min:0, max:30, label:"Не готово до комерціалізації", desc:"Твори ще не готові до професійної комерціалізації.", color:"var(--red)"},
+  {min:31, max:55, label:"Є потенціал", desc:"Є потенціал, але необхідно доопрацювати юридичну та маркетингову складові.", color:"var(--amber)"},
+  {min:56, max:80, label:"Хороші перспективи", desc:"Роботи мають хороші перспективи продажу та розвитку бренду автора.", color:"var(--gold)"},
+  {min:81, max:95, label:"Високий рівень готовності", desc:"Високий рівень готовності до роботи з галереями та колекціонерами.", color:"var(--green)"},
+  {min:96, max:110, label:"Колекційний рівень", desc:"Автор має сильний бренд і систему, яка сприяє зростанню вартості творів.", color:"var(--navy-deep)"}
+];
+
+const scores = {};
+criteria.forEach(c => scores[c.id] = 0);
+
+const host = document.getElementById('criteriaHost');
+host.innerHTML = criteria.map(c => `
+  <div class="criterion">
+    <div class="crit-head">
+      <div class="crit-num">${c.id}</div>
+      <div class="crit-titles">
+        <h3>${c.title}</h3>
+        <div class="q">${c.q}</div>
+      </div>
+    </div>
+    <ul class="checklist">${c.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+    <div class="slider-row">
+      <input type="range" min="0" max="10" value="0" step="1" id="slider-${c.id}" data-id="${c.id}">
+      <div class="score-display"><span id="val-${c.id}">0</span><span class="of10">/10</span></div>
+    </div>
+  </div>
+`).join('');
+
+function fillTrack(slider){
+  const pct = (slider.value / slider.max) * 100;
+  slider.style.background = `linear-gradient(90deg, var(--gold) ${pct}%, var(--line) ${pct}%)`;
+}
+
+document.querySelectorAll('input[type=range]').forEach(slider=>{
+  fillTrack(slider);
+  slider.addEventListener('input', ()=>{
+    const id = slider.dataset.id;
+    scores[id] = Number(slider.value);
+    document.getElementById('val-'+id).textContent = slider.value;
+    fillTrack(slider);
+    updateSummary();
+  });
+});
+
+const bandsList = document.getElementById('bandsList');
+bandsList.innerHTML = bands.map(b => `
+  <div class="band-item" id="band-${b.min}">
+    <b>${b.min}–${b.max}</b>${b.label}
+  </div>
+`).join('');
+
+function updateSummary(){
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  document.getElementById('scoreVal').textContent = total;
+  document.getElementById('stickyScore').textContent = total;
+  document.getElementById('progressInner').style.width = (total/110*100)+'%';
+
+  const band = bands.find(b => total >= b.min && total <= b.max) || bands[0];
+  document.getElementById('interpretationBadge').textContent = `${band.min}–${band.max} балів — ${band.label}`;
+  document.getElementById('interpretationBadge').style.borderColor = band.color;
+  document.getElementById('interpretationDesc').textContent = band.desc;
+  document.getElementById('stickyBand').textContent = band.label;
+
+  document.querySelectorAll('.band-item').forEach(el=>el.classList.remove('current'));
+  const activeEl = document.getElementById('band-'+band.min);
+  if(activeEl) activeEl.classList.add('current');
+}
+
+updateSummary();
+</script>
+
+</body>
+</html>
